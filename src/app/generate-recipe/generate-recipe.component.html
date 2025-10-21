@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>🍽️ Bon Appétit !</h2>
+
+  <form (ngSubmit)="onGenerate()" #recipeForm="ngForm">
+    <label for="ingredients">Ingrédients (séparés par des virgules) :</label>
+    <input id="ingredients" type="text" [(ngModel)]="ingredients" name="ingredients" required>
+
+    <label for="objectif">Objectif :</label>
+    <input id="objectif" type="text" [(ngModel)]="objectif" name="objectif">
+
+    <label for="temps_max">Temps max (minutes) :</label>
+    <input id="temps_max" type="number" [(ngModel)]="temps_max" name="temps_max">
+
+    <button type="submit" [disabled]="loading() || !recipeForm.form.valid">
+      {{ loading() ? 'Génération en cours...' : 'Générer' }}
+    </button>
+  </form>
+
+  <div *ngIf="loading()" class="loading-spinner">
+    <p>Chargement...</p>
+  </div>
+
+  <div *ngIf="result() && !loading()" class="result-container">
+    <h3>{{ result()?.titre }}</h3>
+    <p><strong>Temps :</strong> {{ result()?.temps }}</p>
+    <ul>
+      <li *ngFor="let ing of result()?.ingredients">{{ ing }}</li>
+    </ul>
+    <ol>
+      <li *ngFor="let etape of result()?.etapes">{{ etape }}</li>
+    </ol>
+    <p><em>{{ result()?.justification }}</em></p>
+  </div>
+
+  <div *ngIf="error() && !loading()" class="error-message" style="color: red;">
+    {{ error() }}
+  </div>
+</div>

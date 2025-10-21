@@ -1,0 +1,155 @@
+/* --- Mise en page générale & Typographie --- */
+:host {
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background-color: #f4f7f6;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+  
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease-in-out;
+  }
+  
+  h2 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    font-weight: 600;
+  }
+  
+  /* --- Style du formulaire --- */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  label {
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: -1rem; /* Réduit l'espace entre le label et l'input */
+  }
+  
+  input[type="text"],
+  input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #606266;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+  }
+  
+  input[type="text"]:focus,
+  input[type="number"]:focus {
+    outline: none;
+    border-color: #409eff;
+    box-shadow: 0 0 0 3px rgba(64, 158, 255, 0.2);
+  }
+  
+  button[type="submit"] {
+    background-color: #67c23a; /* Un vert amical */
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    margin-top: 1rem;
+  }
+  
+  button[type="submit"]:hover:not(:disabled) {
+    background-color: #5cb85c;
+    transform: translateY(-2px);
+  }
+  
+  button[type="submit"]:disabled {
+    background-color: #b2d8b2;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  
+  /* --- États de résultat, chargement et erreur --- */
+  .result-container,
+  .loading-spinner,
+  .error-message {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .result-container {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+  }
+  
+  .result-container h3 {
+    color: #1f2937;
+    font-size: 1.5rem;
+    margin-top: 0;
+    border-bottom: 2px solid #67c23a;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .result-container p,
+  .result-container li {
+    line-height: 1.6;
+    color: #4b5563;
+  }
+  
+  .result-container ul,
+  .result-container ol {
+    padding-left: 20px;
+  }
+  
+  .result-container li {
+    margin-bottom: 0.5rem;
+  }
+  
+  .loading-spinner {
+    text-align: center;
+    color: #34495e;
+    font-size: 1.2rem;
+  }
+  
+  .loading-spinner p::before {
+    content: '🍳';
+    display: inline-block;
+    animation: spin 1.5s linear infinite;
+    margin-right: 10px;
+    font-size: 1.5rem;
+  }
+  
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  .error-message {
+    background-color: #fef0f0;
+    border: 1px solid #fde2e2;
+    color: #f56c6c;
+    font-weight: 500;
+  }
+  
+  
